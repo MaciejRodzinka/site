@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIGAHERTZ | YouTube Channel</title>
+    <meta name="description" content="Welcome to GIGAHERTZ - Your source for tech insights, tutorials, and creative content. Subscribe for the latest in technology and innovation!">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.0/src/lite-yt-embed.css" />
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+        /* YouTube Page Specific Styles */
+        :root {
+            --yt-red: #FF0000;
+            --yt-dark: #0F0F0F;
+            --yt-light: #FFFFFF;
+            --yt-gray: #272727;
+            --yt-light-gray: #f2f2f2;
+            --yt-text: #0F0F0F;
+            --yt-text-light: #606060;
+            --yt-text-inverse: #FFFFFF;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --card-hover: rgba(255, 255, 255, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --yt-red: #FF0000;
+            --yt-dark: #0F0F0F;
+            --yt-light: #121212;
+            --yt-gray: #272727;
+            --yt-light-gray: #272727;
+            --yt-text: #FFFFFF;
+            --yt-text-light: #AAAAAA;
+            --yt-text-inverse: #0F0F0F;
+            --card-bg: rgba(39, 39, 39, 0.7);
+            --card-hover: rgba(50, 50, 50, 0.9);
+        }
+
+        .youtube-hero {
+            background: linear-gradient(135deg, var(--yt-red) 0%, #CC0000 100%);
+            color: var(--yt-text-inverse);
+            padding: 8rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background-attachment: fixed;
+        }
+
+        .youtube-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .youtube-logo {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 120px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+            border: 4px solid var(--yt-light);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .youtube-logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .youtube-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(135deg, #fff, #ffcccb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 0, 0, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover .play-button {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-meta {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .video-meta i {
+            color: var(--primary-color);
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .subscribe-section {
+            text-align: center;
+            padding: 5rem 0;
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1) 0%, rgba(200, 0, 0, 0.15) 100%);
+            margin: 4rem 0;
+            border-radius: var(--border-radius-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscribe-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M30,10 L50,30 L70,10 L90,30 L70,50 L90,70 L70,90 L50,70 L30,90 L30,70 L10,50 L30,30 L10,10 L30,10 Z" fill="rgba(255,255,255,0.05)" /></svg>');
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .subscribe-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .subscribe-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .subscribe-section p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-3px) rotate(15deg);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Video Player Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 1000px;
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            outline: none;
+        }
+
+        .youtube-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Playlist Section */
+        .playlist-section {
+            padding: 4rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .playlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .playlist-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .playlist-thumbnail {
+            position: relative;
+            padding-top: 56.25%;
+            background: var(--yt-gray);
+        }
+
+        .playlist-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .playlist-info {
+            padding: 1.5rem;
+        }
+
+        .playlist-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .playlist-meta {
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .playlist-meta span {
+            display: flex;
+            align-items: center;
+            margin-right: 1rem;
+        }
+
+        .playlist-meta i {
+            margin-right: 0.25rem;
+            color: var(--primary-color);
+        }
+
+        .subscribe-btn {
+            background: #FF0000;
+            color: white;
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        .subscribe-btn:hover {
+            background: #CC0000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .youtube-hero {
+                padding: 6rem 0 3rem;
+            }
+
+            .youtube-stats {
+                gap: 1rem;
+            }
+
+            .stat-item {
+                padding: 0.75rem 1.25rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">MR</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#interests">Interests</a>
+                <a href="#contact">Contact</a>
+                <a href="#" class="active">YouTube</a>
+            </div>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <button class="close-modal" id="closeModal">&times;</button>
+        <div class="modal-content">
+            <iframe id="youtubeIframe" class="youtube-iframe" src="" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- YouTube Hero -->
+    <header class="youtube-hero">
+        <div class="container">
+            <div class="youtube-logo">
+                <i class="fab fa-youtube"></i>
+            </div>
+            <h1>GIGAHERTZ</h1>
+            <p class="tagline">Exploring Technology, One Hertz at a Time</p>
+            
+            <div class="youtube-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="subscriberCount">1.2K+</div>
+                    <div class="stat-label">Subscribers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="videoCount">50+</div>
+                    <div class="stat-label">Videos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="viewCount">100K+</div>
+                    <div class="stat-label">Views</div>
+                </div>
+            </div>
+            
+            <a href="https://www.youtube.com/@GIGAHERTZ?sub_confirmation=1" target="_blank" class="btn btn-primary" style="background: var(--yt-red); border-color: var(--yt-red);">
+                <i class="fab fa-youtube"></i> Subscribe
+            </a>
+        </div>
+    </header>
+
+    <!-- Featured Video -->
+    <section class="section" style="padding-top: 4rem;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Video</h2>
+                <p>Check out my latest and most popular content</p>
+            </div>
+            
+            <div class="featured-video" style="border-radius: var(--border-radius-lg); overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);">
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                    <img src="https://via.placeholder.com/1280x720" alt="Featured Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+                    <button class="play-button" style="opacity: 1; width: 100px; height: 100px; font-size: 2.5rem;" data-video-id="YOUR_VIDEO_ID">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+                <div style="padding: 1.5rem; background: var(--card-bg);">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">Featured Video Title</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">A brief description of the featured video content and what viewers can expect to learn.</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;"><i class="far fa-calendar-alt"></i> 1 week ago</span>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;"><i class="far fa-eye"></i> 10K+ views</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Videos -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest Videos</h2>
+                <p>Check out my most recent uploads</p>
+            </div>
+            <div class="videos-grid">
+                <!-- Video 1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/800x450/FF0000/FFFFFF?text=GIGAHERTZ" alt="Video Thumbnail">
+                        <div class="play-button" data-video-id="YOUR_VIDEO_ID_1">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">12:34</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Getting Started with Modern JavaScript - Full Tutorial</h3>
+                        <p>Learn the latest JavaScript features and best practices in this comprehensive tutorial.</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i> 1.2K views</span>
+                            <span><i class="far fa-calendar-alt"></i> 2 days ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/800x450/FF0000/FFFFFF?text=GIGAHERTZ" alt="Video Thumbnail">
+                        <div class="play-button" data-video-id="YOUR_VIDEO_ID_2">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">08:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Building a Responsive Website from Scratch</h3>
+                        <p>Step-by-step guide to creating a fully responsive website using HTML, CSS, and JavaScript.</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i> 2.5K views</span>
+                            <span><i class="far fa-calendar-alt"></i> 1 week ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/800x450/FF0000/FFFFFF?text=GIGAHERTZ" alt="Video Thumbnail">
+                        <div class="play-button" data-video-id="YOUR_VIDEO_ID_3">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">15:22</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">React Hooks Explained - Complete Guide</h3>
+                        <p>Master React Hooks with practical examples and real-world use cases.</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i> 3.7K views</span>
+                            <span><i class="far fa-calendar-alt"></i> 2 weeks ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Playlists Section -->
+    <section class="playlist-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Playlists</h2>
+                <p>Browse through curated collections of my best content</p>
+            </div>
+            
+            <div class="playlist-grid">
+                <!-- Playlist 1 -->
+                <a href="#" class="playlist-card">
+                    <div class="playlist-thumbnail">
+                        <img src="https://via.placeholder.com/400x225/FF0000/FFFFFF?text=JavaScript" alt="JavaScript Playlist">
+                        <div class="playlist-overlay">
+                            <span class="playlist-video-count">12 Videos</span>
+                        </div>
+                    </div>
+                    <div class="playlist-info">
+                        <h3>JavaScript Mastery</h3>
+                        <div class="playlist-meta">
+                            <span><i class="fas fa-video"></i> 12</span>
+                            <span><i class="far fa-eye"></i> 25K+ views</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Playlist 2 -->
+                <a href="#" class="playlist-card">
+                    <div class="playlist-thumbnail">
+                        <img src="https://via.placeholder.com/400x225/4285F4/FFFFFF?text=React" alt="React Playlist">
+                        <div class="playlist-overlay">
+                            <span class="playlist-video-count">8 Videos</span>
+                        </div>
+                    </div>
+                    <div class="playlist-info">
+                        <h3>React Fundamentals</h3>
+                        <div class="playlist-meta">
+                            <span><i class="fas fa-video"></i> 8</span>
+                            <span><i class="far fa-eye"></i> 18K+ views</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Playlist 3 -->
+                <a href="#" class="playlist-card">
+                    <div class="playlist-thumbnail">
+                        <img src="https://via.placeholder.com/400x225/00AC47/FFFFFF?text=Node.js" alt="Node.js Playlist">
+                        <div class="playlist-overlay">
+                            <span class="playlist-video-count">6 Videos</span>
+                        </div>
+                    </div>
+                    <div class="playlist-info">
+                        <h3>Node.js Backend</h3>
+                        <div class="playlist-meta">
+                            <span><i class="fas fa-video"></i> 6</span>
+                            <span><i class="far fa-eye"></i> 12K+ views</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="subscribe-section">
+        <div class="container">
+            <h2>Join the GIGAHERTZ Community</h2>
+            <p>Subscribe to stay updated with the latest tutorials, tech reviews, and coding tips. Hit the bell icon to get notified about new uploads!</p>
+            <a href="https://www.youtube.com/@GIGAHERTZ?sub_confirmation=1" target="_blank" class="subscribe-btn" style="background: var(--yt-red); border: none; padding: 1rem 2rem; font-size: 1.1rem;">
+                <i class="fab fa-youtube"></i> Subscribe to GIGAHERTZ
+            </a>
+            
+            <div class="social-links" style="margin-top: 2rem; display: flex; justify-content: center; gap: 1.5rem;">
+                <a href="https://www.youtube.com/@GIGAHERTZ" target="_blank" aria-label="YouTube" style="background: var(--yt-red);">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" target="_blank" aria-label="Twitter" style="background: #1DA1F2;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" target="_blank" aria-label="GitHub" style="background: #333;">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" target="_blank" aria-label="Instagram" style="background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> Maciej Rodzinka. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/scripts/main.js"></script>
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+        }
+        
+        // Close mobile menu when clicking on a nav link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const html = document.documentElement;
+        
+        // Check for saved user preference, if any, on load of the website
+        if (localStorage.getItem('theme') === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', () => {
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Video Modal
+        const modal = document.getElementById('videoModal');
+        const closeModal = document.getElementById('closeModal');
+        const youtubeIframe = document.getElementById('youtubeIframe');
+        const playButtons = document.querySelectorAll('.play-button');
+        
+        // Open modal with video
+        playButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const videoId = button.getAttribute('data-video-id');
+                if (videoId) {
+                    youtubeIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+                    modal.classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+        
+        // Close modal
+        function closeVideoModal() {
+            modal.classList.remove('show');
+            youtubeIframe.src = '';
+            document.body.style.overflow = '';
+        }
+        
+        closeModal.addEventListener('click', closeVideoModal);
+        
+        // Close modal when clicking outside the video
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeVideoModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
+
+        // Mock YouTube API data (replace with actual API calls)
+        // In a real implementation, you would use the YouTube Data API
+        // to fetch actual channel statistics and video data
+        
+        // Mock channel statistics
+        const channelStats = {
+            subscribers: '1.2K',
+            videos: '50+',
+            views: '100K+'
+        };
+        
+        // Update stats in the UI
+        document.getElementById('subscriberCount').textContent = channelStats.subscribers;
+        document.getElementById('videoCount').textContent = channelStats.videos;
+        document.getElementById('viewCount').textContent = channelStats.views;
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.video-card, .playlist-card, .section-header');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Set initial styles for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.video-card, .playlist-card, .section-header');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+            });
+            
+            // Trigger initial animation
+            setTimeout(animateOnScroll, 500);
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>

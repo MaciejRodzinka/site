@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mój Sprzęt | GIGAHERTZ</title>
+    <meta name="description" content="Zobacz mój obecny zestaw sprzętowy, włączając w to sprzęt komputerowy, oprogramowanie i inne akcesoria technologiczne.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/setup.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --border-color: #e9ecef;
+            --card-bg: #fff;
+            --text-color: #495057;
+            --text-muted: #6c757d;
+        }
+        
+        [data-theme="dark"] {
+            --card-bg: #2b2b40;
+            --text-color: #cdcdde;
+            --text-muted: #92929f;
+            --border-color: #323248;
+            --light-color: #2b2b40;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background-color: #f5f7fb;
+            line-height: 1.6;
+        }
+        
+        [data-theme="dark"] body {
+            background-color: #151521;
+        }
+        
+        .hero-section {
+            padding: 5rem 0 3rem;
+            background: linear-gradient(135deg, #4a6cf7 0%, #6c5ce7 100%);
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSI+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSJ0cmFuc3BhcmVudCI+PC9yZWN0PjxyZWN0IHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSI+PC9yZWN0PjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSI+PC9yZWN0Pjwvc3ZnPg==');
+            opacity: 0.2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .last-updated {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 1.5rem;
+        }
+        
+        .setup-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .setup-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-title i {
+            font-size: 1.5rem;
+        }
+        
+        .setup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .setup-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        [data-theme="dark"] .setup-card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .setup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .setup-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .setup-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .setup-card:hover .setup-image img {
+            transform: scale(1.05);
+        }
+        
+        .setup-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .setup-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .setup-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .setup-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .setup-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        
+        .setup-specs {
+            margin: 1rem 0;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .setup-specs li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .setup-specs i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+            margin-top: 0.2rem;
+            width: 16px;
+            text-align: center;
+        }
+        
+        .setup-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        
+        .btn i {
+            margin-right: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: 1px solid var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a5bd9;
+            border-color: #3a5bd9;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--light-color);
+            border-color: var(--border-color);
+            transform: translateY(-2px);
+        }
+        
+        .affiliate-notice {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: rgba(74, 108, 247, 0.1);
+            border-radius: 6px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .affiliate-notice a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .affiliate-notice a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.25rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .setup-links {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">MR</a>
+            <div class="nav-links">
+                <a href="/">Strona Główna</a>
+                <a href="#about">O mnie</a>
+                <a href="#education">Edukacja</a>
+                <a href="#interests">Zainteresowania</a>
+                <a href="#contact">Kontakt</a>
+                <a href="/youtube.html">YouTube</a>
+                <a href="/blog.html">Blog</a>
+                <a href="/setup.html" class="active">Mój Sprzęt</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline me-2">Zaloguj się</a>
+                <a href="#" class="btn btn-primary">Zarejestruj</a>
+            </div>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Mój Sprzęt</h1>
+            <p class="hero-subtitle">Narzędzia i wyposażenie, których używam do programowania, projektowania i zwiększania produktywności</p>
+            <p class="last-updated">Ostatnia aktualizacja: Grudzień 2023</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="setup-container">
+        <!-- Sekcja Komputer -->
+        <section class="setup-section">
+            <h2 class="section-title">
+                <i class="fas fa-desktop"></i>
+                Komputer i Urządzenia Peryferyjne
+            </h2>
+            <div class="setup-grid">
+                <!-- Laptop -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1593642702821-8a0e0c78881f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="MacBook Pro">
+                        <span class="setup-badge">Główny</span>
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Laptop</div>
+                        <h3 class="setup-name">Apple MacBook Pro 16" (M1 Max, 2021)</h3>
+                        <p class="setup-description">Mój główny komputer do programowania, projektowania i tworzenia treści. Procesor M1 Max bez problemu radzi sobie z każdym zadaniem.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-microchip"></i> Apple M1 Max (10-core CPU, 32-core GPU)</li>
+                            <li><i class="fas fa-memory"></i> 64GB Unified Memory</li>
+                            <li><i class="fas fa-hdd"></i> 2TB SSD Storage</li>
+                            <li><i class="fas fa-tv"></i> 16.2" Liquid Retina XDR Display</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.apple.com/macbook-pro-14-and-16/" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Kup Teraz
+                            </a>
+                            <a href="#" class="btn btn-outline">
+                                <i class="far fa-comment"></i> Recenzja
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitor -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="LG UltraFine 5K Display">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Monitor</div>
+                        <h3 class="setup-name">LG UltraFine 5K Display</h3>
+                        <p class="setup-description">Zachwycający 27-calowy wyświetlacz 5K, który dorównuje jakością wyświetlaczowi Retina w MacBooku Pro. Idealny do projektowania i programowania z wyraźnym tekstem.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-tv"></i> 27" 5K (5120 x 2880) IPS Display</li>
+                            <li><i class="fas fa-palette"></i> P3 Wide Color Gamut</li>
+                            <li><i class="fas fa-bolt"></i> Thunderbolt 3 Connectivity</li>
+                            <li><i class="fas fa-volume-up"></i> Built-in Speakers & Camera</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.lg.com/us/monitors/lg-27MD5KL-B-5k-uhd-led-monitor" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Kup Teraz
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keyboard -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1465&q=80" alt="Keychron Q1 Keyboard">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Klawiatura</div>
+                        <h3 class="setup-name">Keychron Q1 QMK Custom Mechanical Keyboard</h3>
+                        <p class="setup-description">Ekskluzywna mechaniczna klawiatura w układzie 75% z wymiennymi przełącznikami i wsparciem QMK/VIA, oferująca pełną możliwość personalizacji.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-keyboard"></i> Gateron G Pro Red Switches (Linear)</li>
+                            <li><i class="fas fa-paint-brush"></i> Double-shot PBT Keycaps</li>
+                            <li><i class="fas fa-bluetooth-b"></i> Wired Connection</li>
+                            <li><i class="fas fa-tools"></i> Custom Mods: Tape Mod, Force Break, PE Foam</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Kup Teraz
+                            </a>
+                            <a href="#" class="btn btn-outline">
+                                <i class="fas fa-cog"></i> Mój Układ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mouse -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Logitech MX Master 3">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Mysz</div>
+                        <h3 class="setup-name">Logitech MX Master 3</h3>
+                        <p class="setup-description">Najlepsza mysz do pracy z precyzyjnym śledzeniem, ergonomicznym wzornictwem i programowalnymi przyciskami, które działają na wielu komputerach.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-mouse"></i> Darkfield High Precision Tracking</li>
+                            <li><i class="fas fa-battery-full"></i> USB-C Quick Charging</li>
+                            <li><i class="fas fa-memory"></i> 7 Programmable Buttons</li>
+                            <li><i class="fas fa-mobile-alt"></i> Multi-Device & Multi-OS Support</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.logitech.com/en-us/products/mice/mx-master-3.910-005647.html" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Kup Teraz
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sekcja Audio i Wideo -->
+        <section class="setup-section">
+            <h2 class="section-title">
+                <i class="fas fa-headphones"></i>
+                Audio i Wideo
+            </h2>
+            <div class="setup-grid">
+                <!-- Headphones -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Sony WH-1000XM4">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Słuchawki</div>
+                        <h3 class="setup-name">Sony WH-1000XM4</h3>
+                        <p class="setup-description">Wiodąca w branży redukcja szumów z doskonałą jakością dźwięku. Idealne do skupionej pracy i podróży.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-volume-up"></i> Industry-leading ANC</li>
+                            <li><i class="far fa-clock"></i> Up to 30 hours battery</li>
+                            <li><i class="fas fa-microphone"></i> Speak-to-chat technology</li>
+                            <li><i class="fas fa-touchpad"></i> Touch controls</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.sony.com/electronics/headband-headphones/wh-1000xm4" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Kup Teraz
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Microphone -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1598488033110-36973d112b26?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Shure MV7">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Mikrofon</div>
+                        <h3 class="setup-name">Shure MV7</h3>
+                        <p class="setup-description">Profesjonalny mikrofon USB/XLR, który zapewnia ciepły i czysty dźwięk idealny do podcastów, streamingu i nagrań głosowych.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-microphone"></i> Dynamic Microphone</li>
+                            <li><i class="fas fa-plug"></i> USB & XLR Output</li>
+                            <li><i class="fas fa-sliders-h"></i> Built-in Headphone Monitoring</li>
+                            <li><i class="fas fa-touchpad"></i> Touch Panel Controls</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.shure.com/en-US/products/microphones/mv7" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Kup Teraz
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Webcam -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1601126374163-0a1121c9b0f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Logitech Brio 4K">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Webcam</div>
+                        <h3 class="setup-name">Logitech Brio 4K</h3>
+                        <p class="setup-description">High-quality 4K webcam with HDR and Windows Hello support. Delivers crisp, clear video for meetings and content creation.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-video"></i> 4K Ultra HD Resolution</li>
+                            <li><i class="fas fa-sun"></i> HDR & Low-light Correction</li>
+                            <li><i class="fas fa-user-shield"></i> Windows Hello Support</li>
+                            <li><i class="fas fa-microchip"></i> H.264 Video Compression</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.logitech.com/en-us/products/webcams/brio-4k-hdr-webcam.960-001105.html" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workspace Section -->
+        <section class="setup-section">
+            <h2 class="section-title">
+                <i class="fas fa-chair"></i>
+                Workspace
+            </h2>
+            <div class="setup-grid">
+                <!-- Desk -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1518455020089-0ff3e5355b1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Standing Desk">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Desk</div>
+                        <h3 class="setup-name">Uplift V2 Standing Desk</h3>
+                        <p class="setup-description">A high-quality standing desk with smooth electric height adjustment. The large surface area provides plenty of space for multiple monitors and accessories.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-arrows-alt-v"></i> 25" to 50.5" Height Range</li>
+                            <li><i class="fas fa-ruler"></i> 72" x 30" Desktop</li>
+                            <li><i class="fas fa-bolt"></i> Dual Motor Lifting System</li>
+                            <li><i class="fas fa-tint"></i> Walnut Finish</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.upliftdesk.com/uplift-v2-standing-desk/" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chair -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Ergonomic Chair">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Chair</div>
+                        <h3 class="setup-name">Herman Miller Aeron Chair</h3>
+                        <p class="setup-description">The gold standard in ergonomic office chairs. Provides excellent lumbar support and adjustability for long hours of comfortable sitting.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-couch"></i> PostureFit SL Support</li>
+                            <li><i class="fas fa-wind"></i> 8Z Pellicle Suspension Material</li>
+                            <li><i class="fas fa-cog"></i> Fully Adjustable Arms</li>
+                            <li><i class="fas fa-tint"></i> Mineral Color, Size B</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.hermanmiller.com/products/seating/office-chairs/aeron/" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitor Arm -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Monitor Arm">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Monitor Arm</div>
+                        <h3 class="setup-name">Ergotron LX Dual Monitor Arm</h3>
+                        <p class="setup-description">Heavy-duty monitor arm that holds two monitors with full adjustability. Saves desk space and provides optimal viewing angles.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-tv"></i> Holds up to 2 Monitors</li>
+                            <li><i class="fas fa-weight-hanging"></i> 14-27" Screens, up to 9.1kg each</li>
+                            <li><i class="fas fa-arrows-alt"></i> Full Motion Adjustment</li>
+                            <li><i class="fas fa-tools"></i> Clamp or Grommet Mount</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.ergotron.com/en-us/products/product-details/45-245#/" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sekcja Oprogramowania -->
+        <section class="setup-section">
+            <h2 class="section-title">
+                <i class="fas fa-code"></i>
+                Oprogramowanie i Narzędzia
+            </h2>
+            <div class="setup-grid">
+                <!-- Code Editor -->
+                <div class="setup-card">
+                    <div class="setup-image" style="background-color: #0a84ff; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-code" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Edytor Kodu</div>
+                        <h3 class="setup-name">Visual Studio Code</h3>
+                        <p class="setup-description">Mój główny edytor kodu, który łączy w sobie szybkość, funkcjonalność i możliwości personalizacji.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-plug"></i> Extensions: ESLint, Prettier, GitLens</li>
+                            <li><i class="fas fa-palette"></i> Theme: One Dark Pro</li>
+                            <li><i class="fas fa-font"></i> Font: Fira Code with Ligatures</li>
+                            <li><i class="fas fa-cog"></i> Custom Keybindings</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://code.visualstudio.com/" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Pobierz
+                            </a>
+                            <a href="#" class="btn btn-outline">
+                                <i class="fab fa-github"></i> My Settings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terminal -->
+                <div class="setup-card">
+                    <div class="setup-image" style="background-color: #2d2d2d; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-terminal" style="font-size: 4rem; color: #4CAF50;"></i>
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Terminal</div>
+                        <h3 class="setup-name">iTerm2 + Oh My Zsh</h3>
+                        <p class="setup-description">A powerful terminal replacement with extensive customization options. Paired with Oh My Zsh for supercharged productivity.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-terminal"></i> iTerm2 with Zsh</li>
+                            <li><i class="fas fa-paint-brush"></i> Theme: Powerlevel10k</li>
+                            <li><i class="fas fa-plug"></i> Plugins: zsh-autosuggestions, zsh-syntax-highlighting</li>
+                            <li><i class="fas fa-font"></i> Font: MesloLGS NF</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://iterm2.com/" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Download iTerm2
+                            </a>
+                            <a href="https://ohmyz.sh/" target="_blank" class="btn btn-outline">
+                                <i class="fas fa-info-circle"></i> Oh My Zsh
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Browser -->
+                <div class="setup-card">
+                    <div class="setup-image" style="background-color: #4285f4; display: flex; align-items: center; justify-content: center;">
+                        <i class="fab fa-chrome" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Web Browser</div>
+                        <h3 class="setup-name">Google Chrome</h3>
+                        <p class="setup-description">My primary web browser with developer tools and extensions that enhance my workflow and productivity.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-plug"></i> Extensions: React DevTools, JSON Formatter</li>
+                            <li><i class="fas fa-search"></i> Default Search: Google</li>
+                            <li><i class="fas fa-sync"></i> Sync across devices</li>
+                            <li><i class="fas fa-user-shield"></i> Enhanced security features</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.google.com/chrome/" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Download Chrome
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accessories Section -->
+        <section class="setup-section">
+            <h2 class="section-title">
+                <i class="fas fa-keyboard"></i>
+                Accessories
+            </h2>
+            <div class="setup-grid">
+                <!-- Mouse Pad -->
+                <div class="setup-card">
+                    <div class="setup-image">
+                        <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Desk Mat">
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Desk Mat</div>
+                        <h3 class="setup-name">Glorious XXL Extended Mouse Pad</h3>
+                        <p class="setup-description">Large desk mat that provides a smooth surface for both keyboard and mouse. The perfect base for any setup.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-ruler-combined"></i> 36" x 18" (91cm x 46cm)</li>
+                            <li><i class="fas fa-layer-group"></i> 4mm Thick</li>
+                            <li><i class="fas fa-tint"></i> Black Stealth Edition</li>
+                            <li><i class="fas fa-broom"></i> Easy to Clean</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.pcgamingrace.com/products/glorious-xxl-gaming-mouse-pad" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- USB Hub -->
+                <div class="setup-card">
+                    <div class="setup-image" style="background-color: #f5f5f5; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-usb" style="font-size: 4rem; color: #333;"></i>
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">USB Hub</div>
+                        <h3 class="setup-name">Anker 10-Port 60W USB 3.0 Hub</h3>
+                        <p class="setup-description">A high-speed USB hub with 10 ports, perfect for connecting all my peripherals and devices in one place.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-plug"></i> 10 USB 3.0 Ports</li>
+                            <li><i class="fas fa-bolt"></i> 60W Power Adapter</li>
+                            <li><i class="fas fa-tachometer-alt"></i> 5Gbps Data Transfer</li>
+                            <li><i class="fas fa-shield-alt"></i> Over-current Protection</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.anker.com/products/variant/10-port-usb-30-hub-60w-power-adapter/A7510011" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lighting -->
+                <div class="setup-card">
+                    <div class="setup-image" style="background-color: #000; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-lightbulb" style="font-size: 4rem; color: #fff;"></i>
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Lighting</div>
+                        <h3 class="setup-name">Elgato Key Light Air</h3>
+                        <p class="setup-description">Professional LED panel that provides perfect lighting for video calls and content creation. Adjustable brightness and color temperature.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-sun"></i> 1400 Lumens Output</li>
+                            <li><i class="fas fa-palette"></i> 2900-7000K Color Temperature</li>
+                            <li><i class="fas fa-mobile-alt"></i> App Control (iOS/Android)</li>
+                            <li><i class="fas fa-desktop"></i> Desktop App Integration</li>
+                        </ul>
+                        <div class="setup-links">
+                            <a href="https://www.elgato.com/en/key-light-air" target="_blank" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Upgrades -->
+        <section class="setup-section">
+            <h2 class="section-title">
+                <i class="fas fa-rocket"></i>
+                Future Upgrades
+            </h2>
+            <div class="setup-grid">
+                <!-- Future Item 1 -->
+                <div class="setup-card">
+                    <div class="setup-image" style="background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-desktop" style="font-size: 3rem; color: #666;"></i>
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Planned</div>
+                        <h3 class="setup-name">Ultrawide Monitor</h3>
+                        <p class="setup-description">Considering a 49" ultrawide monitor for an even more immersive and productive workspace.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-tv"></i> 49" 5120x1440 Resolution</li>
+                            <li><i class="fas fa-sync"></i> 120Hz Refresh Rate</li>
+                            <li><i class="fas fa-bolt"></i> Thunderbolt 4 Connectivity</li>
+                            <li><i class="fas fa-tint"></i> Curved Display</li>
+                        </ul>
+                        <div class="setup-links">
+                            <button class="btn btn-outline" disabled>
+                                <i class="far fa-clock"></i> Coming Soon
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Future Item 2 -->
+                <div class="setup-card">
+                    <div class="setup-image" style="background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-microchip" style="font-size: 3rem; color: #666;"></i>
+                    </div>
+                    <div class="setup-content">
+                        <div class="setup-category">Planned</div>
+                        <h3 class="setup-name">Custom Mechanical Keyboard</h3>
+                        <p class="setup-description">Planning to build a custom 65% mechanical keyboard with premium switches and keycaps.</p>
+                        <ul class="setup-specs">
+                            <li><i class="fas fa-keyboard"></i> 65% Layout</li>
+                            <li><i class="fas fa-tint"></i> Custom Keycaps</li>
+                            <li><i class="fas fa-microchip"></i> Hot-swappable PCB</li>
+                            <li><i class="fas fa-palette"></i> Custom Color Scheme</li>
+                        </ul>
+                        <div class="setup-links">
+                            <button class="btn btn-outline" disabled>
+                                <i class="far fa-clock"></i> Coming Soon
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Affiliate Notice -->
+        <div class="affiliate-notice">
+            <p><strong>Disclosure:</strong> Some of the links in this page are affiliate links. This means if you click on the link and purchase the item, I may receive an affiliate commission at no extra cost to you. All opinions remain my own.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="/" class="logo">MR</a>
+                    <p>Building digital experiences with passion and precision.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/blog.html">Blog</a></li>
+                        <li><a href="/setup.html">My Setup</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GIGAHERTZ. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" id="back-to-top" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+        }
+        
+        // Close mobile menu when clicking on a nav link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Theme toggle
+        const themeToggle = document.querySelector('.theme-toggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const html = document.documentElement;
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                // Update icon
+                const icon = themeToggle.querySelector('i');
+                if (newTheme === 'dark') {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+            
+            // Check for saved theme preference
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Update icon based on saved theme
+            const icon = themeToggle.querySelector('i');
+            if (savedTheme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+    </script>
+</body>
+</html>

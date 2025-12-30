@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | GIGAHERTZ</title>
+    <meta name="description" content="Przeczytaj najnowsze artykuły o technologii, programowaniu i nie tylko na blogu GIGAHERTZ.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/blog.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">MR</a>
+            <div class="nav-links">
+                <a href="/">Strona główna</a>
+                <a href="#about">O mnie</a>
+                <a href="#education">Edukacja</a>
+                <a href="#interests">Zainteresowania</a>
+                <a href="#contact">Kontakt</a>
+                <a href="/youtube.html">YouTube</a>
+                <a href="/blog.html" class="active">Blog</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#login" class="btn btn-outline">Zaloguj się</a>
+                <a href="#register" class="btn btn-primary">Zarejestruj się</a>
+            </div>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <header class="blog-header">
+        <div class="container">
+            <h1>Blog GIGAHERTZ</h1>
+            <p>Wglądy, tutoriale i przemyślenia o technologii i programowaniu</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Szukaj artykułów...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Article -->
+    <section class="featured-article">
+        <div class="container">
+            <div class="featured-content">
+                <span class="category-tag">Wyróżnione</span>
+                <h2>Przyszłość rozwoju webowego w 2024</h2>
+                <p class="excerpt">Odkrywanie najnowszych trendów i technologii, które kształtują przyszłość rozwoju webowego, od integracji AI po WebAssembly i nie tylko.</p>
+                <div class="meta">
+                    <div class="author">
+                        <img src="https://via.placeholder.com/40" alt="Author" class="author-avatar">
+                        <div>
+                            <span class="author-name">Maciej Rodzinka</span>
+                            <span class="date">15 stycznia 2024 · 8 min czytania</span>
+                        </div>
+                    </div>
+                    <a href="article.html" class="read-more">Czytaj artykuł <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="featured-image">
+                <img src="https://via.placeholder.com/800x500/1a1a2e/ffffff?text=Featured+Article" alt="Featured Article">
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Grid -->
+    <section class="articles-grid">
+        <div class="container">
+            <div class="section-header">
+                <h2>Najnowsze artykuły</h2>
+                <div class="categories">
+                    <a href="#" class="active">Wszystkie</a>
+                    <a href="#">Technologia</a>
+                    <a href="#">Programowanie</a>
+                    <a href="#">Tutoriale</a>
+                    <a href="#">Opinie</a>
+                </div>
+            </div>
+            
+            <div class="articles-container">
+                <!-- Article 1 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://via.placeholder.com/400x250/1a1a2e/ffffff?text=React+18" alt="React 18">
+                        <span class="category-tag">React</span>
+                    </div>
+                    <div class="article-content">
+                        <h3>Wprowadzenie do React 18: Nowe funkcje i aktualizacje</h3>
+                        <p>Odkryj najnowsze funkcje w React 18, w tym renderowanie współbieżne, automatyczne grupowanie i nowe API root.</p>
+                        <div class="meta">
+                            <span class="date">10 stycznia 2024</span>
+                            <span class="read-time">5 min czytania</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://via.placeholder.com/400x250/16213e/ffffff?text=AI+ML" alt="AI & ML">
+                        <span class="category-tag">AI</span>
+                    </div>
+                    <div class="article-content">
+                        <h3>Uczenie maszynowe dla początkujących: Kompleksowy przewodnik</h3>
+                        <p>Poznaj podstawy uczenia maszynowego i jak zacząć swój pierwszy projekt ML.</p>
+                        <div class="meta">
+                            <span class="date">5 stycznia 2024</span>
+                            <span class="read-time">12 min czytania</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://via.placeholder.com/400x250/0f3460/ffffff?text=Web+Dev" alt="Web Development">
+                        <span class="category-tag">Web Dev</span>
+                    </div>
+                    <div class="article-content">
+                        <h3>Kompletny przewodnik po nowoczesnych układach CSS</h3>
+                        <p>Opanuj CSS Grid, Flexbox i inne nowoczesne techniki układania, aby tworzyć responsywne projekty.</p>
+                        <div class="meta">
+                            <span class="date">28 grudnia 2023</span>
+                            <span class="read-time">8 min czytania</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 4 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://via.placeholder.com/400x250/1a1a2e/ffffff?text=Node.js" alt="Node.js">
+                        <span class="category-tag">Backend</span>
+                    </div>
+                    <div class="article-content">
+                        <h3>Budowanie skalowalnych API z Node.js i Express</h3>
+                        <p>Poznaj najlepsze praktyki budowania solidnych i skalowalnych RESTful API przy użyciu Node.js i Express.</p>
+                        <div class="meta">
+                            <span class="date">20 grudnia 2023</span>
+                            <span class="read-time">10 min czytania</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 5 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://via.placeholder.com/400x250/16213e/ffffff?text=DevOps" alt="DevOps">
+                        <span class="category-tag">DevOps</span>
+                    </div>
+                    <div class="article-content">
+                        <h3>Docker i Kubernetes: Praktyczny przewodnik</h3>
+                        <p>Konteneryzuj swoje aplikacje i wdrażaj je na dużą skalę z Docker i Kubernetes.</p>
+                        <div class="meta">
+                            <span class="date">15 grudnia 2023</span>
+                            <span class="read-time">15 min czytania</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 6 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://via.placeholder.com/400x250/0f3460/ffffff?text=JavaScript" alt="JavaScript">
+                        <span class="category-tag">JavaScript</span>
+                    </div>
+                    <div class="article-content">
+                        <h3>Nowoczesny JavaScript: Funkcje ES2023, które warto znać</h3>
+                        <p>Odkryj najnowsze funkcje JavaScript i jak używać ich w swoich projektach.</p>
+                        <div class="meta">
+                            <span class="date">10 grudnia 2023</span>
+                            <span class="read-time">7 min czytania</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">Następna <i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Zapisz się na nasz newsletter</h2>
+                <p>Otrzymuj najnowsze artykuły i wiadomości prosto na swoją skrzynkę co tydzień.</p>
+            </div>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Wprowadź swój email" required>
+                <button type="submit" class="btn btn-primary">Zapisz się</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>GIGAHERTZ</h3>
+                    <p>Eksploracja technologii, programowania i innowacji przez artykuły, tutoriale i wideo.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Szybkie linki</h4>
+                    <ul>
+                        <li><a href="/">Strona główna</a></li>
+                        <li><a href="/blog.html">Blog</a></li>
+                        <li><a href="/youtube.html">YouTube</a></li>
+                        <li><a href="#about">O mnie</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-categories">
+                    <h4>Kategorie</h4>
+                    <ul>
+                        <li><a href="#">Technologia</a></li>
+                        <li><a href="#">Programowanie</a></li>
+                        <li><a href="#">Tutoriale</a></li>
+                        <li><a href="#">Opinie</a></li>
+                        <li><a href="#">Wiadomości</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> GIGAHERTZ. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Polityka prywatności</a>
+                    <a href="#">Warunki korzystania</a>
+                    <a href="#">Polityka cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>Witaj ponownie</h2>
+            <p>Zaloguj się do swojego konta, aby kontynuować</p>
+            
+            <div class="social-login">
+                <button class="btn btn-google">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                    Kontynuuj z Google
+                </button>
+                <button class="btn btn-facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    Kontynuuj z Facebook
+                </button>
+                <button class="btn btn-apple">
+                    <i class="fab fa-apple"></i>
+                    Kontynuuj z Apple
+                </button>
+            </div>
+            
+            <div class="divider">
+                <span>lub</span>
+            </div>
+            
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Wprowadź swój email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Hasło</label>
+                    <div class="password-input">
+                        <input type="password" id="password" placeholder="Wprowadź swoje hasło" required>
+                        <button type="button" class="toggle-password">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" checked>
+                            <span>Zapamiętaj mnie</span>
+                        </label>
+                        <a href="#forgot-password" class="forgot-password">Zapomniałeś hasła?</a>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Zaloguj się</button>
+            </form>
+            
+            <p class="auth-footer">
+                Nie masz konta? <a href="#" class="switch-auth" data-target="register">Zarejestruj się</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>Utwórz konto</h2>
+            <p>Dołącz do naszej społeczności już dziś</p>
+            
+            <div class="social-login">
+                <button class="btn btn-google">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                    Kontynuuj z Google
+                </button>
+                <button class="btn btn-facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    Kontynuuj z Facebook
+                </button>
+                <button class="btn btn-apple">
+                    <i class="fab fa-apple"></i>
+                    Kontynuuj z Apple
+                </button>
+            </div>
+            
+            <div class="divider">
+                <span>lub</span>
+            </div>
+            
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="reg-username">Nazwa użytkownika</label>
+                    <input type="text" id="reg-username" placeholder="Wybierz nazwę użytkownika" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="Wprowadź swój email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Hasło</label>
+                    <div class="password-input">
+                        <input type="password" id="reg-password" placeholder="Utwórz hasło" required>
+                        <button type="button" class="toggle-password">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <span class="strength-bar"></span>
+                        <span>Siła hasła: <span>Słabe</span></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Potwierdź hasło</label>
+                    <div class="password-input">
+                        <input type="password" id="confirm-password" placeholder="Potwierdź swoje hasło" required>
+                        <button type="button" class="toggle-password">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group terms">
+                    <label class="checkbox-container">
+                        <input type="checkbox" required>
+                        <span class="checkmark"></span>
+                        Zgadzam się z <a href="#">Warunkami korzystania</a> i <a href="#">Polityką prywatności</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Utwórz konto</button>
+            </form>
+            
+            <p class="auth-footer">
+                Masz już konto? <a href="#" class="switch-auth" data-target="login">Zaloguj się</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/scripts/main.js"></script>
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Close mobile menu when clicking on a nav link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Auth modals
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const switchAuthLinks = document.querySelectorAll('.switch-auth');
+        const loginButtons = document.querySelectorAll('a[href="#login"]');
+        const registerButtons = document.querySelectorAll('a[href="#register"]');
+
+        // Open modals
+        loginButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        registerButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                registerModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close modals
+        function closeModals() {
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', closeModals);
+        });
+
+        // Close when clicking outside modal content
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Switch between login and register
+        switchAuthLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = e.target.getAttribute('data-target');
+                if (target === 'login') {
+                    loginModal.style.display = 'flex';
+                    registerModal.style.display = 'none';
+                } else {
+                    loginModal.style.display = 'none';
+                    registerModal.style.display = 'flex';
+                }
+            });
+        });
+
+        // Toggle password visibility
+        const togglePasswordButtons = document.querySelectorAll('.toggle-password');
+        togglePasswordButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                const icon = this.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+
+        // Password strength indicator
+        const passwordInput = document.getElementById('reg-password');
+        const strengthBar = document.querySelector('.strength-bar');
+        const strengthText = document.querySelector('.strength-text span');
+
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                const strength = checkPasswordStrength(password);
+                
+                // Update strength bar
+                strengthBar.style.width = strength.percentage + '%';
+                strengthBar.className = 'strength-bar ' + strength.class;
+                
+                // Update strength text
+                strengthText.textContent = strength.text;
+                strengthText.className = strength.class;
+            });
+        }
+
+        function checkPasswordStrength(password) {
+            // Reset
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength += 20;
+            if (password.length >= 12) strength += 20;
+            
+            // Contains numbers
+            if (/\d/.test(password)) strength += 20;
+            
+            // Contains letters
+            if (/[a-zA-Z]/.test(password)) strength += 20;
+            
+            // Contains special characters
+            if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+            
+            // Determine strength level
+            if (strength <= 40) {
+                return { percentage: strength, text: 'Słabe', class: 'weak' };
+            } else if (strength <= 80) {
+                return { percentage: strength, text: 'Umiarkowane', class: 'moderate' };
+            } else {
+                return { percentage: 100, text: 'Silne', class: 'strong' };
+            }
+        }
+
+        // Form submission
+        const loginForm = document.querySelector('#loginModal .auth-form');
+        const registerForm = document.querySelector('#registerModal .auth-form');
+        
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Add your login logic here
+                alert('Funkcjonalność logowania zostanie zaimplementowana z integracją backend');
+                closeModals();
+            });
+        }
+        
+        if (registerForm) {
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Add your registration logic here
+                alert('Funkcjonalność rejestracji zostanie zaimplementowana z integracją backend');
+                closeModals();
+            });
+        }
+
+        // Animation on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.article-card, .featured-article, .section-header');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Set initial styles for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.article-card, .featured-article, .section-header');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+            });
+            
+            // Trigger initial animation
+            setTimeout(animateOnScroll, 500);
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>

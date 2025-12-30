@@ -1,0 +1,31 @@
+{
+  "name": "gigahertz-blog",
+  "version": "1.0.0",
+  "description": "GIGAHERTZ Blog - Tech blog with Firebase backend",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "build": "echo 'Build complete - ready for GitHub Pages'",
+    "deploy": "echo 'Deploy to GitHub Pages via GitHub Actions'",
+    "dev": "python -m http.server 8000",
+    "test": "echo 'Run tests'"
+  },
+  "keywords": ["blog", "firebase", "javascript", "web-development"],
+  "author": "Maciej Rodzinka",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "firebase": "^10.7.1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maciejrodzinka/gigahertz.git"
+  },
+  "homepage": "https://maciejrodzinka.github.io/gigahertz",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

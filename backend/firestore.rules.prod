@@ -1,0 +1,77 @@
+# Firebase Security Rules Production
+# Reguły bezpieczeństwa dla środowiska produkcyjnego
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Artykuły - każdy może czytać opublikowane, tylko zalogowani mogą pisać
+    match /articles/{articleId} {
+      allow read: if resource.data.status == 'published' || request.auth != null;
+      allow write: if request.auth != null && (
+        request.auth.uid == resource.data.authorId || 
+        isAdmin(request.auth)
+      );
+      allow delete: if request.auth != null && (
+        request.auth.uid == resource.data.authorId || 
+        isAdmin(request.auth)
+      );
+    }
+    
+    // Komentarze - każdy może czytać, tylko zalogowani mogą pisać
+    match /comments/{commentId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == resource.data.authorId;
+      allow delete: if request.auth != null && (
+        request.auth.uid == resource.data.authorId || 
+        isAdmin(request.auth)
+      );
+    }
+    
+    // Profile użytkowników - tylko właściciel może czytać/pisać
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null && isAdmin(request.auth);
+    }
+    
+    // Kategorie - każdy może czytać, tylko admin może pisać
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if request.auth != null && isAdmin(request.auth);
+    }
+    
+    // Systemowe ustawienia - tylko admin
+    match /settings/{settingId} {
+      allow read, write: if request.auth != null && isAdmin(request.auth);
+    }
+  }
+}
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Awatary użytkowników
+    match /avatars/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Obrazy artykułów
+    match /articles/{articleId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && (
+        request.auth.uid == resource.data.authorId || 
+        isAdmin(request.auth)
+      );
+    }
+    
+    // Zdjęcia profilowe
+    match /profiles/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+
+// Funkcja pomocnicza do sprawdzania admina
+function isAdmin(auth) {
+  return auth.token.admin == true;
+}

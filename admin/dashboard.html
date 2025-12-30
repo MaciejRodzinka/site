@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel administracyjny | GIGAHERTZ</title>
+    <meta name="description" content="Panel administracyjny do zarządzania blogiem i treścią GIGAHERTZ">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/admin.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --header-height: 60px;
+            --primary-color: #4a6cf7;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --border-color: #e9ecef;
+            --sidebar-bg: #fff;
+            --content-bg: #f5f7fb;
+            --card-bg: #fff;
+            --text-color: #495057;
+            --text-muted: #6c757d;
+        }
+        
+        [data-theme="dark"] {
+            --sidebar-bg: #1e1e2d;
+            --content-bg: #151521;
+            --card-bg: #2b2b40;
+            --text-color: #cdcdde;
+            --text-muted: #92929f;
+            --border-color: #323248;
+            --light-color: #2b2b40;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--content-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .sidebar-header {
+            padding: 1.5rem 1.5rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .sidebar-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+        
+        .menu-title {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            margin-top: 1rem;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(74, 108, 247, 0.1);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+        
+        .menu-item i {
+            width: 24px;
+            margin-right: 0.75rem;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        
+        /* Top Navigation */
+        .top-nav {
+            height: var(--header-height);
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .search-bar {
+            position: relative;
+            max-width: 300px;
+            width: 100%;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--content-bg);
+            color: var(--text-color);
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--content-bg);
+        }
+        
+        .nav-link i {
+            font-size: 1.25rem;
+        }
+        
+        .user-dropdown {
+            position: relative;
+        }
+        
+        .user-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .user-btn:hover {
+            background-color: var(--content-bg);
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 0.5rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            min-width: 200px;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+        }
+        
+        .dropdown-header {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--content-bg);
+            color: var(--primary-color);
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 0.5rem 0;
+        }
+        
+        /* Content Area */
+        .content {
+            padding: 1.5rem;
+        }
+        
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            padding: 1rem 1.25rem;
+            background-color: transparent;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-title {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 1.25rem;
+        }
+        
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-title {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.2;
+        }
+        
+        .stat-change {
+            display: flex;
+            align-items: center;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        
+        .stat-change.positive {
+            color: var(--success-color);
+        }
+        
+        .stat-change.negative {
+            color: var(--danger-color);
+        }
+        
+        /* Tables */
+        .table {
+            width: 100%;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            border-collapse: collapse;
+        }
+        
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            vertical-align: middle;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .table thead th {
+            vertical-align: bottom;
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            background-color: var(--content-bg);
+        }
+        
+        .table tbody tr:hover {
+            background-color: var(--content-bg);
+        }
+        
+        .table .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        .btn i {
+            margin-right: 0.5rem;
+        }
+        
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a5bd9;
+            border-color: #3a5bd9;
+        }
+        
+        .btn-outline-primary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+            border-color: var(--danger-color);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #212529;
+            border-color: var(--warning-color);
+        }
+        
+        .btn-info {
+            background-color: var(--info-color);
+            color: white;
+            border-color: var(--info-color);
+        }
+        
+        .btn-light {
+            background-color: var(--light-color);
+            color: #212529;
+            border-color: var(--border-color);
+        }
+        
+        .btn-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+        }
+        
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+        
+        .badge-primary {
+            background-color: rgba(74, 108, 247, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .badge-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .badge-info {
+            background-color: rgba(23, 162, 184, 0.1);
+            color: var(--info-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .sidebar-toggle {
+                display: none;
+            }
+        }
+        
+        /* Override Bootstrap styles */
+        .form-control, .form-select {
+            background-color: var(--content-bg);
+            border-color: var(--border-color);
+            color: var(--text-color);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background-color: var(--content-bg);
+            border-color: var(--primary-color);
+            color: var(--text-color);
+            box-shadow: 0 0 0 0.25rem rgba(74, 108, 247, 0.25);
+        }
+        
+        .form-control::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--text-muted);
+            border: none;
+            padding: 0.75rem 1rem;
+            border-bottom: 2px solid transparent;
+            border-radius: 0;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-tabs .nav-link.active, 
+        .nav-tabs .nav-item.show .nav-link {
+            color: var(--primary-color);
+            background-color: transparent;
+            border-color: transparent;
+            border-bottom-color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .nav-tabs .nav-link:hover:not(.active) {
+            border-color: transparent;
+            border-bottom-color: var(--border-color);
+            color: var(--text-color);
+        }
+        
+        .tab-content {
+            padding: 1.5rem 0;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--content-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <i class="fas fa-bolt"></i>
+                <span>GIGAHERTZ</span>
+            </a>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <div class="menu-title">Główne</div>
+            <a href="#" class="menu-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Panel</span>
+            </a>
+            
+            <div class="menu-title">Treść</div>
+            <a href="#" class="menu-item">
+                <i class="far fa-newspaper"></i>
+                <span>Artykuły</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="far fa-comment-dots"></i>
+                <span>Komentarze</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-tags"></i>
+                <span>Kategorie</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-tag"></i>
+                <span>Tagi</span>
+            </a>
+            
+            <div class="menu-title">Użytkownicy</div>
+            <a href="#" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Wszyscy użytkownicy</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-user-shield"></i>
+                <span>Role i uprawnienia</span>
+            </a>
+            
+            <div class="menu-title">Media</div>
+            <a href="#" class="menu-item">
+                <i class="far fa-images"></i>
+                <span>Biblioteka mediów</span>
+            </a>
+            
+            <div class="menu-title">Ustawienia</div>
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Ustawienia główne</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-paint-brush"></i>
+                <span>Wygląd</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-plug"></i>
+                <span>Wtyczki</span>
+            </a>
+        </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <button class="btn btn-link sidebar-toggle d-lg-none me-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="h4 mb-0 d-none d-md-block">Panel</h1>
+            </div>
+            
+            <div class="nav-right">
+                <div class="search-bar me-3 d-none d-md-block">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Szukaj...">
+                </div>
+                
+                <a href="#" class="nav-link me-2 d-none d-md-flex">
+                    <i class="far fa-bell"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+                </a>
+                
+                <a href="#" class="nav-link me-2 d-none d-md-flex">
+                    <i class="far fa-envelope"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">5</span>
+                </a>
+                
+                <div class="dropdown user-dropdown">
+                    <button class="user-btn">
+                        <img src="https://via.placeholder.com/150" alt="User" class="user-avatar">
+                        <span class="d-none d-md-inline">Admin User</span>
+                        <i class="fas fa-chevron-down ms-1 d-none d-md-inline"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-header">Signed in as Admin</div>
+                        <a class="dropdown-item" href="/profile.html">
+                            <i class="fas fa-user me-2"></i>Mój profil
+                        </a>
+                        <a class="dropdown-item" href="/profile/settings.html">
+                            <i class="fas fa-cog me-2"></i>Ustawienia
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="#">
+                            <i class="fas fa-sign-out-alt me-2"></i>Wyloguj się
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Stats Overview -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="stat-title mb-0">Całkowita liczba odwiedzających</h3>
+                        <div class="bg-primary bg-opacity-10 p-2 rounded">
+                            <i class="fas fa-users text-primary"></i>
+                        </div>
+                    </div>
+                    <h2 class="stat-value">12,584</h2>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up me-1"></i>
+                        <span>12.5% from last month</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="stat-title mb-0">Całkowita liczba artykułów</h3>
+                        <div class="bg-success bg-opacity-10 p-2 rounded">
+                            <i class="fas fa-newspaper text-success"></i>
+                        </div>
+                    </div>
+                    <h2 class="stat-value">147</h2>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up me-1"></i>
+                        <span>3 new this week</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="stat-title mb-0">Total Comments</h3>
+                        <div class="bg-info bg-opacity-10 p-2 rounded">
+                            <i class="fas fa-comments text-info"></i>
+                        </div>
+                    </div>
+                    <h2 class="stat-value">1,284</h2>
+                    <div class="stat-change negative">
+                        <i class="fas fa-arrow-down me-1"></i>
+                        <span>2.3% from last week</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="stat-title mb-0">Aktywni użytkownicy</h3>
+                        <div class="bg-warning bg-opacity-10 p-2 rounded">
+                            <i class="fas fa-user-clock text-warning"></i>
+                        </div>
+                    </div>
+                    <h2 class="stat-value">328</h2>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up me-1"></i>
+                        <span>8.7% from yesterday</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Recent Articles -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h2 class="card-title">Ostatnie artykuły</h2>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Zobacz wszystkie</a>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Tytuł</th>
+                                            <th>Autor</th>
+                                            <th>Kategorie</th>
+                                            <th>Data</th>
+                                            <th>Status</th>
+                                            <th>Akcje</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://via.placeholder.com/40" alt="Article" class="rounded me-2" width="40" height="40">
+                                                    <div>
+                                                        <h6 class="mb-0">Getting Started with React Hooks</h6>
+                                                        <small class="text-muted">Updated 2 hours ago</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>John Doe</td>
+                                            <td>
+                                                <span class="badge bg-light text-dark">React</span>
+                                                <span class="badge bg-light text-dark">JavaScript</span>
+                                            </td>
+                                            <td>May 15, 2023</td>
+                                            <td><span class="badge bg-success bg-opacity-10 text-success">Published</span></td>
+                                            <td>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-edit me-2"></i>Edytuj</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-eye me-2"></i>Zobacz</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-trash-alt me-2"></i>Usuń</a></li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://via.placeholder.com/40" alt="Article" class="rounded me-2" width="40" height="40">
+                                                    <div>
+                                                        <h6 class="mb-0">Mastering CSS Grid Layout</h6>
+                                                        <small class="text-muted">Updated 5 hours ago</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Jane Smith</td>
+                                            <td>
+                                                <span class="badge bg-light text-dark">CSS</span>
+                                                <span class="badge bg-light text-dark">Web Design</span>
+                                            </td>
+                                            <td>May 14, 2023</td>
+                                            <td><span class="badge bg-success bg-opacity-10 text-success">Published</span></td>
+                                            <td>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-edit me-2"></i>Edytuj</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-eye me-2"></i>Zobacz</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-trash-alt me-2"></i>Usuń</a></li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://via.placeholder.com/40" alt="Article" class="rounded me-2" width="40" height="40">
+                                                    <div>
+                                                        <h6 class="mb-0">Building Scalable APIs with Node.js</h6>
+                                                        <small class="text-muted">Updated 1 day ago</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Mike Johnson</td>
+                                            <td>
+                                                <span class="badge bg-light text-dark">Node.js</span>
+                                                <span class="badge bg-light text-dark">API</span>
+                                            </td>
+                                            <td>May 12, 2023</td>
+                                            <td><span class="badge bg-warning bg-opacity-10 text-warning">Draft</span></td>
+                                            <td>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-edit me-2"></i>Edytuj</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-eye me-2"></i>Zobacz</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-trash-alt me-2"></i>Usuń</a></li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://via.placeholder.com/40" alt="Article" class="rounded me-2" width="40" height="40">
+                                                    <div>
+                                                        <h6 class="mb-0">Introduction to TypeScript</h6>
+                                                        <small class="text-muted">Updated 2 days ago</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Sarah Williams</td>
+                                            <td>
+                                                <span class="badge bg-light text-dark">TypeScript</span>
+                                                <span class="badge bg-light text-dark">JavaScript</span>
+                                            </td>
+                                            <td>May 10, 2023</td>
+                                            <td><span class="badge bg-success bg-opacity-10 text-success">Published</span></td>
+                                            <td>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-edit me-2"></i>Edytuj</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-eye me-2"></i>Zobacz</a></li>
+                                                        <li><a class="dropdown-item" href="#"><i class="far fa-trash-alt me-2"></i>Usuń</a></li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <a href="#" class="btn btn-outline-primary">Zobacz wszystkie artykuły</a>
+                            <a href="#" class="btn btn-primary ms-2">
+                                <i class="fas fa-plus me-2"></i>Nowy artykuł
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <!-- Quick Stats -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h2 class="card-title">Szybkie statystyki</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <h6 class="text-uppercase text-muted mb-3">Traffic Sources</h6>
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="flex-shrink-0 me-3 text-primary">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Search Engines</span>
+                                            <span class="fw-bold">45%</span>
+                                        </div>
+                                        <div class="progress mt-1" style="height: 6px;">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: 45%" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="flex-shrink-0 me-3 text-success">
+                                        <i class="fas fa-share-alt"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Social Media</span>
+                                            <span class="fw-bold">32%</span>
+                                        </div>
+                                        <div class="progress mt-1" style="height: 6px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 32%" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 me-3 text-info">
+                                        <i class="fas fa-link"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Direct</span>
+                                            <span class="fw-bold">23%</span>
+                                        </div>
+                                        <div class="progress mt-1" style="height: 6px;">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: 23%" aria-valuenow="23" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="text-uppercase text-muted mb-3">Content Performance</h6>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div>
+                                        <i class="fas fa-eye text-primary me-2"></i>
+                                        <span>Total Views</span>
+                                    </div>
+                                    <span class="fw-bold">24,589</span>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div>
+                                        <i class="fas fa-comment text-success me-2"></i>
+                                        <span>Comments</span>
+                                    </div>
+                                    <span class="fw-bold">1,284</span>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <i class="fas fa-share-alt text-info me-2"></i>
+                                        <span>Shares</span>
+                                    </div>
+                                    <span class="fw-bold">3,245</span>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button class="btn btn-outline-primary">View Full Analytics</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Comments -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Comments</h2>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item">
+                                    <div class="d-flex">
+                                        <img src="https://via.placeholder.com/40" alt="User" class="rounded-circle me-3" width="40" height="40">
+                                        <div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <h6 class="mb-0">John Smith</h6>
+                                                <small class="text-muted">2h ago</small>
+                                            </div>
+                                            <p class="mb-1">Great article! Very informative.</p>
+                                            <a href="#" class="text-muted small">On: Getting Started with React Hooks</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex">
+                                        <img src="https://via.placeholder.com/40" alt="User" class="rounded-circle me-3" width="40" height="40">
+                                        <div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <h6 class="mb-0">Emma Wilson</h6>
+                                                <small class="text-muted">5h ago</small>
+                                            </div>
+                                            <p class="mb-1">Thanks for the detailed explanation!</p>
+                                            <a href="#" class="text-muted small">On: Mastering CSS Grid Layout</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex">
+                                        <img src="https://via.placeholder.com/40" alt="User" class="rounded-circle me-3" width="40" height="40">
+                                        <div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <h6 class="mb-0">David Brown</h6>
+                                                <small class="text-muted">1d ago</small>
+                                            </div>
+                                            <p class="mb-1">I have a question about the third point you made...</p>
+                                            <a href="#" class="text-muted small">On: Building Scalable APIs with Node.js</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <a href="#" class="btn btn-outline-primary w-100">View All Comments</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toggle sidebar on mobile
+        document.querySelector('.sidebar-toggle').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('show');
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            const sidebar = document.querySelector('.sidebar');
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            
+            if (window.innerWidth < 992 && !sidebar.contains(e.target) && e.target !== sidebarToggle && !sidebarToggle.contains(e.target)) {
+                sidebar.classList.remove('show');
+            }
+        });
+        
+        // Toggle user dropdown
+        const userBtn = document.querySelector('.user-btn');
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+        
+        userBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('show');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function() {
+            dropdownMenu.classList.remove('show');
+        });
+        
+        // Prevent dropdown from closing when clicking inside
+        dropdownMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // Toggle theme (example functionality)
+        const themeToggle = document.querySelector('.theme-toggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                const html = document.documentElement;
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                // Update icon
+                const icon = this.querySelector('i');
+                if (newTheme === 'dark') {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+            
+            // Check for saved theme preference
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Update icon based on saved theme
+            const icon = themeToggle.querySelector('i');
+            if (savedTheme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+    </script>
+</body>
+</html>
